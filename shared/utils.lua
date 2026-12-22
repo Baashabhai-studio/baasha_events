@@ -25,7 +25,7 @@ function BE.L(key, vars)
     local fallback = (type(Locales) == 'table' and type(Locales.en) == 'table') and Locales.en or {}
     local text = (pack and pack[key]) or fallback[key] or key
     if type(vars) == 'table' then
-        text = text:gsub('%{([%w_]+)%}', function(name)
+        text = text:gsub('%%?{([%w_]+)}', function(name)   -- 2026-12-22: the locales write %{name}; eat the % too
             local value = vars[name]
             if value == nil then return '{' .. name .. '}' end
             return tostring(value)
