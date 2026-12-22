@@ -1,0 +1,606 @@
+<!-- FILE: html/phone/index.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Events</title>
+    <style>
+        :root {
+            --accent: var(--bb-accent, #facc15);
+            --accent-soft: rgba(var(--bb-accent-rgb, 250, 204, 21), 0.14);
+            --text: var(--bb-text, #ffffff);
+            --muted: var(--bb-muted, #bdbdbd);
+            --panel: var(--bb-panel, #141414);
+            --bg: var(--bb-bg, #0a0a0a);
+            --good: var(--bb-good, #3ddc84);
+            --danger: var(--bb-danger, #ef4444);
+            --head: var(--bb-font-head, 'Rajdhani', 'Segoe UI', system-ui, Arial, sans-serif);
+            --body: var(--bb-font-body, 'Poppins', system-ui, 'Segoe UI', Arial, sans-serif);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--body);
+            font-size: 13px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body { overflow: hidden; }
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 14px 12px 10px;
+            background-image: radial-gradient(120% 70% at 50% 0%,
+                rgba(var(--bb-accent-rgb, 250, 204, 21), 0.12) 0%,
+                rgba(0, 0, 0, 0) 60%);
+        }
+
+        .head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+        }
+
+        .head-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .head-title {
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 0.02em;
+        }
+
+        .head-sub {
+            margin-left: auto;
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 9px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin: 10px 0 8px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 7px 6px;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--muted);
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .tab.is-active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .view {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .card {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .card + .card { margin-top: 8px; }
+
+        .card.is-accent {
+            border-left: 2px solid var(--accent);
+            background: linear-gradient(90deg, var(--accent-soft), rgba(255, 255, 255, 0.02));
+        }
+
+        .kicker {
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        h2 {
+            margin: 3px 0 0;
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.15;
+        }
+
+        p { margin: 3px 0 0; }
+
+        .sub { color: var(--muted); font-size: 10px; font-weight: 300; }
+
+        .big {
+            margin-top: 4px;
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .diff {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 8px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .diff.is-hard {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .section-title {
+            margin: 12px 0 5px;
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .mission { margin-top: 6px; }
+
+        .mission-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mission-name { font-family: var(--head); font-weight: 700; font-size: 12px; }
+
+        .mission-count { margin-left: auto; font-family: var(--head); font-weight: 700; font-size: 10px; color: var(--accent); }
+
+        .bar {
+            height: 5px;
+            margin-top: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .bar span {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .bar.is-done span { background: var(--good); }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .stat {
+            padding: 8px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .stat b {
+            display: block;
+            font-family: var(--head);
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .stat span {
+            font-family: var(--head);
+            font-size: 8px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .badge {
+            padding: 3px 7px;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 8px;
+            letter-spacing: 0.06em;
+        }
+
+        .badge.is-locked {
+            border-color: rgba(255, 255, 255, 0.14);
+            color: var(--muted);
+            opacity: 0.6;
+        }
+
+        .fallback {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .fallback b {
+            display: block;
+            font-family: var(--head);
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        .fallback span { font-size: 10px; color: var(--muted); }
+
+        .empty {
+            padding: 18px 12px;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .foot {
+            padding-top: 8px;
+            text-align: center;
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 8px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .view::-webkit-scrollbar { width: 4px; }
+        .view::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="head">
+            <span class="head-mark" aria-hidden="true">&#9733;</span>
+            <span class="head-title">Events</span>
+            <span class="head-sub" id="headSub">Baasha</span>
+        </header>
+
+        <nav class="tabs" id="tabs">
+            <button class="tab is-active" type="button" data-tab="next">Next</button>
+            <button class="tab" type="button" data-tab="missions">Missions</button>
+            <button class="tab" type="button" data-tab="profile">Profile</button>
+        </nav>
+
+        <main class="view" id="view">
+            <div class="empty">Loading…</div>
+        </main>
+
+        <footer class="foot">Open /events in game for everything</footer>
+    </div>
+
+    <script src="https://cfx-nui-baasha_phone/web/dist/baasha-phone-sdk.js"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            var PHONE = window.BaashaPhone || null;
+            var data = null;
+            var tab = 'next';
+            var fallback = false;
+            var tickHandle = null;
+
+            function el(tag, className, text) {
+                var node = document.createElement(tag);
+                if (className) { node.className = className; }
+                if (text !== undefined && text !== null) { node.textContent = String(text); }
+                return node;
+            }
+
+            function fmt(seconds) {
+                var total = Math.max(0, Math.floor(Number(seconds) || 0));
+                var minutes = Math.floor(total / 60);
+                var secs = total % 60;
+                return minutes + ':' + (secs < 10 ? '0' : '') + secs;
+            }
+
+            function ordinal(place) {
+                var number = Math.floor(Number(place) || 0);
+                var suffix = 'th';
+                if (number % 100 < 11 || number % 100 > 13) {
+                    if (number % 10 === 1) { suffix = 'st'; }
+                    else if (number % 10 === 2) { suffix = 'nd'; }
+                    else if (number % 10 === 3) { suffix = 'rd'; }
+                }
+                return number + suffix;
+            }
+
+            function bar(value, goal, done) {
+                var wrap = el('div', 'bar' + (done ? ' is-done' : ''));
+                var fill = el('span');
+                var fraction = (Number(goal) || 0) > 0 ? (Number(value) || 0) / goal : 0;
+                fill.style.width = (Math.max(0, Math.min(1, fraction)) * 100).toFixed(1) + '%';
+                wrap.appendChild(fill);
+                return wrap;
+            }
+
+            function view() {
+                return document.getElementById('view');
+            }
+
+            function render() {
+                var body = view();
+                while (body.firstChild) { body.removeChild(body.firstChild); }
+                if (fallback) {
+                    body.appendChild(fallbackCard());
+                }
+                if (!data) { return; }
+
+                if (fallback) {
+                    body.appendChild(el('p', 'section-title', 'Demo data'));
+                }
+
+                if (tab === 'next') { renderNext(body); }
+                else if (tab === 'missions') { renderMissions(body); }
+                else { renderProfile(body); }
+            }
+
+            function fallbackCard() {
+                var card = el('div', 'fallback');
+                card.appendChild(el('b', '', 'Open /events in game'));
+                card.appendChild(el('span', '', 'The full page only works inside the game.'));
+                return card;
+            }
+
+            function renderNext(body) {
+                var next = data.next || null;
+                var card = el('div', 'card is-accent');
+                card.appendChild(el('p', 'kicker', 'Next event'));
+                if (next) {
+                    card.appendChild(el('h2', '', next.name || next.label || 'Event'));
+                    card.appendChild(el('span', 'diff' + (String(next.difficulty) === 'veryhard' ? ' is-hard' : ''),
+                        String(next.difficulty || 'normal').toUpperCase()));
+                    var left = next.startsAt ? Math.max(0, Number(next.startsAt) - Math.floor(Date.now() / 1000)) : (next.inSeconds || 0);
+                    var big = el('p', 'big', fmt(left));
+                    big.setAttribute('data-countdown', String(next.startsAt || (Math.floor(Date.now() / 1000) + (next.inSeconds || 0))));
+                    card.appendChild(big);
+                    card.appendChild(el('p', 'sub', 'starts soon'));
+                } else {
+                    card.appendChild(el('h2', '', 'No event scheduled'));
+                    card.appendChild(el('p', 'sub', 'The next event appears here.'));
+                }
+                body.appendChild(card);
+
+                var running = data.running || [];
+                if (running.length) {
+                    body.appendChild(el('p', 'section-title', 'Running now'));
+                    running.forEach(function (run) {
+                        var row = el('div', 'card');
+                        row.appendChild(el('h2', '', run.label || run.name || 'Event'));
+                        row.appendChild(el('p', 'sub', (run.players || 0) + ' players'));
+                        body.appendChild(row);
+                    });
+                }
+            }
+
+            function renderMissions(body) {
+                var missions = (data.missions && data.missions.missions) || [];
+                if (!missions.length) {
+                    body.appendChild(el('div', 'empty', 'No daily missions right now.'));
+                    return;
+                }
+                var card = el('div', 'card');
+                card.appendChild(el('p', 'kicker', 'Daily missions'));
+                card.appendChild(el('p', 'sub', 'New missions in ' + fmt(data.missions.resetIn)));
+                body.appendChild(card);
+                missions.forEach(function (mission) {
+                    var item = el('div', 'card mission');
+                    var head = el('div', 'mission-head');
+                    head.appendChild(el('span', 'mission-name', mission.label));
+                    head.appendChild(el('span', 'mission-count', (mission.progress || 0) + '/' + (mission.goal || 1)));
+                    item.appendChild(head);
+                    item.appendChild(bar(mission.progress, mission.goal, mission.done));
+                    item.appendChild(el('p', 'sub', mission.done ? 'Complete' : (mission.reward || '')));
+                    body.appendChild(item);
+                });
+            }
+
+            function renderProfile(body) {
+                var profile = data.profile || {};
+                var card = el('div', 'card');
+                card.appendChild(el('p', 'kicker', 'Profile'));
+                card.appendChild(el('h2', '', profile.name || 'You'));
+                card.appendChild(el('p', 'sub', 'Level ' + (profile.level || 1) + '  ·  Season ' + (profile.season || 1)));
+                var stats = el('div', 'stats');
+                [['Level ' + (profile.level || 1), 'Level'],
+                 [String(profile.seasonPoints || 0), 'Season points'],
+                 ['#' + (profile.seasonRank || 0), 'Season rank'],
+                 [String(profile.streak || 0) + 'd', 'Streak']].forEach(function (entry) {
+                    var stat = el('div', 'stat');
+                    var value = el('b', '', entry[0]);
+                    stat.appendChild(value);
+                    stat.appendChild(el('span', '', entry[1]));
+                    stats.appendChild(stat);
+                });
+                card.appendChild(stats);
+                body.appendChild(card);
+
+                var badges = (profile.badges || []);
+                if (badges.length) {
+                    body.appendChild(el('p', 'section-title', 'Badges'));
+                    var wrap = el('div', 'badges');
+                    badges.forEach(function (badge) {
+                        wrap.appendChild(el('span', 'badge' + (badge.unlocked ? '' : ' is-locked'), badge.label));
+                    });
+                    body.appendChild(wrap);
+                }
+            }
+
+            function fallbackData() {
+                return {
+                    next: { name: 'Parcel Rush', difficulty: 'normal', inSeconds: 92 },
+                    missions: { resetIn: 26000, missions: [
+                        { label: 'Join 2 events', progress: 1, goal: 2, done: false, reward: '$2,000' },
+                        { label: 'Win an event', progress: 1, goal: 1, done: true, reward: '$5,000' }
+                    ] },
+                    profile: { name: 'You', level: 12, season: 3, seasonPoints: 1840, seasonRank: 4, streak: 6,
+                        badges: [{ label: 'First win', unlocked: true }, { label: 'Ten wins', unlocked: false }] },
+                    running: []
+                };
+            }
+
+            function showFallback() {
+                fallback = true;
+                if (!data) { data = fallbackData(); }
+                render();
+            }
+
+            function load() {
+                if (typeof fetch !== 'function' || typeof window.GetParentResourceName !== 'function') {
+                    showFallback();
+                    return;
+                }
+                fetch('https://baasha_events/phoneData', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+                    body: '{}'
+                }).then(function (response) {
+                    return response.json();
+                }).then(function (payload) {
+                    if (!payload || payload.ok === false) { throw new Error('refused'); }
+                    data = payload;
+                    fallback = false;
+                    render();
+                }).catch(function () {
+                    showFallback();
+                });
+            }
+
+            function theme(payload) {
+                if (!payload) { return; }
+                if (payload.dark === false) { document.documentElement.setAttribute('data-theme', 'light'); }
+                else { document.documentElement.setAttribute('data-theme', 'dark'); }
+                if (payload.language) { document.documentElement.setAttribute('lang', payload.language); }
+            }
+
+            function tick() {
+                var node = document.querySelector('[data-countdown]');
+                if (!node) { return; }
+                var stamp = Number(node.getAttribute('data-countdown')) || 0;
+                node.textContent = fmt(Math.max(0, stamp - Math.floor(Date.now() / 1000)));
+            }
+
+            function startTicker() {
+                if (tickHandle !== null) { return; }
+                tickHandle = window.setInterval(tick, 1000);
+            }
+
+            function stopTicker() {
+                if (tickHandle !== null) {
+                    window.clearInterval(tickHandle);
+                    tickHandle = null;
+                }
+            }
+
+            document.getElementById('tabs').addEventListener('click', function (event) {
+                var target = event.target;
+                if (!target || !target.getAttribute) { return; }
+                var value = target.getAttribute('data-tab');
+                if (!value) { return; }
+                tab = value;
+                var buttons = document.querySelectorAll('.tab');
+                for (var index = 0; index < buttons.length; index += 1) {
+                    var button = buttons[index];
+                    if (button.getAttribute('data-tab') === tab) { button.className = 'tab is-active'; }
+                    else { button.className = 'tab'; }
+                }
+                render();
+            });
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) { stopTicker(); } else { startTicker(); }
+            });
+
+            if (PHONE) {
+                if (typeof PHONE.on === 'function') {
+                    PHONE.on('theme', theme);
+                    PHONE.on('visibility', function (view) {
+                        if (view && view.visible === false) { stopTicker(); } else { startTicker(); }
+                    });
+                }
+                if (typeof PHONE.ready === 'function') {
+                    PHONE.ready(function (phone) {
+                        if (phone && typeof phone.theme === 'function') { theme(phone.theme()); }
+                        load();
+                        startTicker();
+                    });
+                } else {
+                    load();
+                    startTicker();
+                }
+                if (typeof PHONE.haptic === 'function') {
+                    try { PHONE.haptic(); } catch (error) { /* the host may be busy */ }
+                }
+            } else {
+                load();
+                startTicker();
+            }
+
+            // the phone can sandbox the page: if the fetch never answers, show the clean card
+            window.setTimeout(function () {
+                if (!data) { showFallback(); }
+            }, 4000);
+        })();
+    </script>
+</body>
+</html>

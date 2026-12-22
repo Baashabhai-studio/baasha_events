@@ -1,0 +1,262 @@
+<!-- FILE: html/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events</title>
+    <script src="nui://baasha_theme/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════ notice card ══ -->
+<section class="notice" id="notice" aria-live="polite" hidden>
+    <span class="notice-edge" aria-hidden="true"></span>
+    <header class="notice-head">
+        <span class="diff" id="noticeDiff">Normal</span>
+        <span class="notice-kicker" data-bb-server-name>Baasha</span>
+        <span class="notice-count" id="noticeCount">0 / 16</span>
+    </header>
+    <h2 class="notice-title" id="noticeTitle">Event</h2>
+    <p class="notice-line" id="noticeLine"></p>
+    <div class="notice-teams" id="noticeTeams" hidden></div>
+    <footer class="notice-foot">
+        <span class="notice-reward"><i class="fas fa-gift" aria-hidden="true"></i><span id="noticeReward"></span></span>
+        <span class="notice-timer" id="noticeTimer">2:00</span>
+        <span class="notice-hint" id="noticeHint">[F7] Join</span>
+    </footer>
+    <div class="notice-bar"><span id="noticeBar"></span></div>
+    <button class="notice-mute" id="noticeMute" type="button" title="Mute notices for this session">
+        <i class="fas fa-bell-slash" aria-hidden="true"></i>
+    </button>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ pill ══ -->
+<button class="pill" id="pill" type="button" hidden>
+    <span class="pill-dot" aria-hidden="true"></span>
+    <span class="pill-diff" id="pillDiff">Normal</span>
+    <span class="pill-name" id="pillName">Event</span>
+    <span class="pill-time" id="pillTime">2:00</span>
+</button>
+
+<!-- ════════════════════════════════════════════════════════ HUD ══ -->
+<section class="hud" id="hud" hidden>
+    <header class="hud-head">
+        <span class="diff" id="hudDiff">Normal</span>
+        <span class="hud-name" id="hudName">Event</span>
+        <span class="hud-time" id="hudTime">0:00</span>
+    </header>
+    <p class="hud-goal" id="hudGoal"></p>
+    <p class="hud-rank"><span id="hudRank"></span><span class="hud-team" id="hudTeam" hidden></span></p>
+    <div class="hud-teams" id="hudTeams" hidden>
+        <div class="hud-team-row">
+            <span class="hud-team-tag" id="hudTeamA">Team A</span>
+            <span class="hud-team-score" id="hudScoreA">0</span>
+        </div>
+        <div class="hud-team-row">
+            <span class="hud-team-tag hud-team-tag-b" id="hudTeamB">Team B</span>
+            <span class="hud-team-score" id="hudScoreB">0</span>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ countdown ══ -->
+<div class="countdown" id="countdown" hidden><span id="countdownValue">3</span></div>
+
+<!-- ════════════════════════════════════════════════════ results ══ -->
+<section class="results" id="results" hidden>
+    <header class="results-head">
+        <p class="results-kicker" data-bb-server-name>Baasha</p>
+        <h2 class="results-title" id="resultsName">Event</h2>
+        <span class="diff" id="resultsDiff">Normal</span>
+    </header>
+    <div class="results-main">
+        <div class="results-place">
+            <span class="results-place-number" id="resultsPlace">1st</span>
+            <span class="results-place-label" id="resultsPlaceLabel">Place</span>
+        </div>
+        <div class="results-stats">
+            <div class="results-stat"><span class="results-stat-label" id="resultsTimeLabel">Time</span><span class="results-stat-value" id="resultsTime">-</span></div>
+            <div class="results-stat"><span class="results-stat-label" id="resultsScoreLabel">Score</span><span class="results-stat-value" id="resultsScore">-</span></div>
+            <div class="results-stat"><span class="results-stat-label" id="resultsXpLabel">XP</span><span class="results-stat-value results-xp" id="resultsXp">+0</span></div>
+        </div>
+    </div>
+    <div class="results-reward"><i class="fas fa-gift" aria-hidden="true"></i><span id="resultsReward"></span></div>
+    <div class="results-top">
+        <p class="results-top-title" id="resultsTopLabel">Top 5</p>
+        <ol class="results-list" id="resultsList"></ol>
+    </div>
+    <footer class="results-foot"><span id="resultsFoot"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════ player panel ══ -->
+<div class="overlay" id="panel" hidden>
+    <div class="page" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+        <header class="page-head">
+            <div class="brand">
+                <img class="brand-logo" data-bb-logo src="img/logo.png" alt="">
+                <div class="brand-text">
+                    <p class="kicker">BAASHA STUDIO</p>
+                    <h1 class="page-title" id="panelTitle">Events</h1>
+                </div>
+            </div>
+            <button class="icon-btn" type="button" data-close="panel" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </header>
+        <nav class="tabs" id="panelTabs" role="tablist">
+            <button class="tab is-active" type="button" data-tab="next" role="tab">Next</button>
+            <button class="tab" type="button" data-tab="schedule" role="tab">Schedule</button>
+            <button class="tab" type="button" data-tab="profile" role="tab">Profile</button>
+            <button class="tab" type="button" data-tab="missions" role="tab">Missions</button>
+            <button class="tab" type="button" data-tab="leaderboards" role="tab">Leaderboards</button>
+            <button class="tab" type="button" data-tab="rewards" role="tab">Rewards</button>
+        </nav>
+        <div class="page-body" id="panelBody"></div>
+        <footer class="page-foot"><span class="foot-hint">ESC closes</span><span class="foot-meta" id="panelSeason"></span></footer>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ admin page ══ -->
+<div class="overlay" id="admin" hidden>
+    <div class="page page-wide" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <header class="page-head">
+            <div class="brand">
+                <img class="brand-logo" data-bb-logo src="img/logo.png" alt="">
+                <div class="brand-text">
+                    <p class="kicker">BAASHA STUDIO</p>
+                    <h1 class="page-title" id="adminTitle">Events admin</h1>
+                </div>
+            </div>
+            <button class="icon-btn" type="button" data-close="admin" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </header>
+        <nav class="tabs" id="adminTabs" role="tablist">
+            <button class="tab is-active" type="button" data-tab="events" role="tab">Events</button>
+            <button class="tab" type="button" data-tab="schedule" role="tab">Schedule</button>
+            <button class="tab" type="button" data-tab="running" role="tab">Running</button>
+            <button class="tab" type="button" data-tab="results" role="tab">Results</button>
+            <button class="tab" type="button" data-tab="rewards" role="tab">Rewards</button>
+            <button class="tab" type="button" data-tab="season" role="tab">Season</button>
+        </nav>
+        <div class="page-body" id="adminBody"></div>
+        <footer class="page-foot"><span class="foot-hint">ESC closes</span><span class="foot-meta" id="adminFoot"></span></footer>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ type picker ══ -->
+<div class="overlay" id="typePicker" hidden>
+    <div class="page" role="dialog" aria-modal="true" aria-labelledby="typePickerTitle">
+        <header class="page-head">
+            <div class="brand">
+                <img class="brand-logo" data-bb-logo src="img/logo.png" alt="">
+                <div class="brand-text">
+                    <p class="kicker">BAASHA STUDIO</p>
+                    <h1 class="page-title" id="typePickerTitle">Choose an event type</h1>
+                </div>
+            </div>
+            <button class="icon-btn" type="button" data-close="typePicker" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </header>
+        <div class="page-body" id="typePickerBody"></div>
+        <footer class="page-foot"><span class="foot-hint">ESC closes</span></footer>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ builder card ══ -->
+<aside class="builder-card" id="builderCard" hidden>
+    <header class="builder-head">
+        <p class="kicker">BUILDER</p>
+        <h2 class="builder-title" id="builderTitle">Building</h2>
+    </header>
+    <div class="builder-list" id="builderList"></div>
+    <div class="builder-keys">
+        <span><b>E</b> place</span><span><b>Z</b> undo</span><span><b>Wheel</b> kind</span>
+        <span><b>Q / R</b> rotate</span><span><b>PgUp / PgDn</b> height</span>
+        <span><b>[ / ]</b> radius</span><span><b>Enter</b> save</span><span><b>Backspace</b> cancel</span>
+    </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════ builder form ══ -->
+<div class="overlay" id="builderForm" hidden>
+    <div class="page page-form" role="dialog" aria-modal="true" aria-labelledby="builderFormTitle">
+        <header class="page-head">
+            <div class="brand">
+                <div class="brand-text">
+                    <p class="kicker">BUILDER</p>
+                    <h1 class="page-title" id="builderFormTitle">Save event</h1>
+                </div>
+            </div>
+            <button class="icon-btn" type="button" data-close="builderForm" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </header>
+        <div class="page-body">
+            <form class="form" id="builderFormEl" novalidate>
+                <label class="field">
+                    <span class="field-label">Name</span>
+                    <input class="input" id="bfName" type="text" maxlength="64" autocomplete="off" spellcheck="false">
+                </label>
+                <div class="field-row">
+                    <label class="field">
+                        <span class="field-label">Difficulty</span>
+                        <select class="input" id="bfDifficulty">
+                            <option value="normal">Normal</option>
+                            <option value="hard">Hard</option>
+                            <option value="veryhard">Very hard</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Vehicle</span>
+                        <input class="input" id="bfVehicle" type="text" maxlength="32" autocomplete="off" spellcheck="false">
+                    </label>
+                </div>
+                <div class="field-row">
+                    <label class="field">
+                        <span class="field-label">Min players</span>
+                        <input class="input" id="bfMinPlayers" type="number" min="1" max="64">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Max players</span>
+                        <input class="input" id="bfMaxPlayers" type="number" min="1" max="64">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Time limit (s)</span>
+                        <input class="input" id="bfTimeLimit" type="number" min="60" max="7200">
+                    </label>
+                </div>
+                <div class="field-row">
+                    <label class="field">
+                        <span class="field-label">Laps</span>
+                        <input class="input" id="bfLaps" type="number" min="1" max="5">
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" id="bfEnabled">
+                        <span>Enabled</span>
+                    </label>
+                </div>
+                <p class="form-meta" id="bfMeta"></p>
+            </form>
+        </div>
+        <footer class="page-foot page-foot-buttons">
+            <button class="btn btn-ghost" type="button" id="bfCancel">Cancel</button>
+            <button class="btn btn-accent" type="button" id="bfSave">Save event</button>
+        </footer>
+    </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════ minigame ══ -->
+<section class="minigame" id="minigame" hidden>
+    <p class="mg-title" id="mgTitle">Fishing</p>
+    <div class="mg-track" id="mgTrack">
+        <span class="mg-good" id="mgGood"></span>
+        <span class="mg-bar" id="mgBar"></span>
+    </div>
+    <p class="mg-hint" id="mgHint">Press E when the bar is in the green</p>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="demo-badge" id="demoBadge" hidden>DEMO</div>
+
+<script src="script.js"></script>
+</body>
+</html>
